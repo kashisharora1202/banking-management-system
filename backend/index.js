@@ -1,3 +1,4 @@
+require("dotenv").config() 
 const express = require("express");
 const databaseconnection = require("./database/connectingdatabase.js");
 const formRouter = require("./pages/form.js");
@@ -19,6 +20,6 @@ app.use("/form", formRouter);
 app.use("/banking", loginRouter);
 app.use("/bank", Money);
 
-app.listen(1202, () => {
+app.listen(process.env.PORT, () => {
   console.log("server is runing port no 1202");
 });

@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
 const databaseconnection = ()=>{
-   mongoose.connect("mongodb://localhost:27017/banking")
+   mongoose.connect(process.env.MONGO_URI)
    .then(()=>{
     console.log("Database connected ")
    }) 
