@@ -20,6 +20,8 @@ app.use("/form", formRouter);
 app.use("/banking", loginRouter);
 app.use("/bank", Money);
 
-app.listen(process.env.PORT, () => {
-  console.log("server is runing port no 1202");
+const PORT = process.env.PORT 
+
+app.listen(PORT, () => {
+  console.log(`server is runing port no ${PORT}`);
 });
