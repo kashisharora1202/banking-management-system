@@ -31,7 +31,7 @@ const payanyone = () => {
       const data = JSON.parse(localStorage.getItem("data"));
       const user = data.user;
 
-      const res = await axios.post("http://localhost:1202/bank/phonetransfer", {
+      const res = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/bank/phonetransfer`, {
         senderid: user._id,
         receiveraccount: accountno,
         amount: Number(amount),
