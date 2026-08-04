@@ -14,7 +14,7 @@ const loginpage = () => {
   const login = async (e) => {
     e.preventDefault();
     try {
-      const req = await axios.post("http://localhost:1202/banking/login", {
+      const req = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/banking/login`, {
         identifire: identifire,
         password: password,
       });
@@ -27,7 +27,7 @@ const loginpage = () => {
       }
       navigate("/dashboard");
     } catch (error) {
-      alert("Invalid username or password");
+      alert("invalid username and password");
       console.log(error);
     }
   };

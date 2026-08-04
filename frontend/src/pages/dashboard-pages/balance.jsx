@@ -13,7 +13,7 @@ const balance = () => {
     }
 
     axios
-      .get(`http://localhost:1202/bank/balance/${userbalance.user._id}`)
+      .get(`${import.meta.env.VITE_BACKEND_URL}/bank/balance/${userbalance.user._id}`)
       .then((res) => {
         setbalance(res.data.balance);
       })

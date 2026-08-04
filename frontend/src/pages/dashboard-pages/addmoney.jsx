@@ -14,7 +14,7 @@ const add = () => {
   const addmoney = async ()=>{
 
     try{
-      const res = await axios.post("http://localhost:1202/bank/addmoney",{
+      const res = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/bank/addmoney`,{
         userid:user.user._id,
         amount:amount
       });

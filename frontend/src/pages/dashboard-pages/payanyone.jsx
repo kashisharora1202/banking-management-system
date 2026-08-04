@@ -11,7 +11,7 @@ const payanyone = () => {
   const finduser = async () => {
     try {
       const res = await axios.get(
-        `http://localhost:1202/bank/getphoneno/${phoneno}`,
+        `${import.meta.env.VITE_BACKEND_URL}/bank/getphoneno/${phoneno}`,
       );
 
       if (res.data.success === true) {

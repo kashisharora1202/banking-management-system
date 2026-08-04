@@ -9,7 +9,7 @@ const transactions = () => {
     const data = user.user;
 
     axios
-      .get(`http://localhost:1202/bank/transaction/${data._id}`)
+      .get(`${import.meta.env.VITE_BACKEND_URL}/bank/transaction/${data._id}`)
       .then((res) => {
         settransaction(res.data);
       })

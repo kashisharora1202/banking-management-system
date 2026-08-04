@@ -26,7 +26,7 @@ const createaccount = () => {
   const submit = async (e) => {
     e.preventDefault();
     try{
-      const data = await axios.post("http://localhost:1202/form/createaccount",formdata) 
+      const data = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/form/createaccount`,formdata) 
       navigate("/")
       alert("Account Created")
 

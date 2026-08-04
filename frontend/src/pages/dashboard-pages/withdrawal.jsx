@@ -10,7 +10,7 @@ const withdrawal = () => {
     const data = user.user;
 
     try {
-      const res = await axios.post("http://localhost:1202/bank/withdrawal", {
+      const res = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/bank/withdrawal`, {
         userid: data._id,
         amount: amount,
       });

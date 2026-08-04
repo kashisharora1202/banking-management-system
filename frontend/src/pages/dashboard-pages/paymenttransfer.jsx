@@ -25,7 +25,7 @@ const paymenttransfer = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:1202/bank/paymenttransfer",
+        `${import.meta.env.VITE_BACKEND_URL}/bank/paymenttransfer`,
         {
           ...form,
           senderid: senderid,
