@@ -15,6 +15,7 @@ const paymenttransfer = () => {
       [e.target.name]: e.target.value,
     });
   };
+
   console.log("form", form);
 
   const formsubmit = async (e) => {
@@ -29,8 +30,9 @@ const paymenttransfer = () => {
         {
           ...form,
           senderid: senderid,
-        },
+        }
       );
+
       alert("payment done Successfully");
       // alert(res.data.message);
     } catch (error) {
@@ -40,32 +42,41 @@ const paymenttransfer = () => {
   };
 
   return (
-    <div className="w-full  flex justify-center flex-col items-center">
-      <h1 className="font-bold text-5xl">payment transfer page</h1>
-      <form onSubmit={formsubmit}>
+    <div className="w-full flex flex-col items-center justify-center px-4 py-6 ">
+
+      <h1 className="font-bold text-3xl lg:text-5xl text-center mb-8">
+        Payment Transfer Page
+      </h1>
+
+      <form
+        onSubmit={formsubmit}
+        className="w-full max-w-md lg:max-w-none flex flex-col items-center"
+      >
         <input
           type="number"
           placeholder="Receiver Account Number"
           name="accountno"
-          className="h-10 w-130 bg-sky-100 border-2 flex flex-col gap-5 p-6  my-8 rounded-3xl"
+          className="h-12 w-full lg:w-130 bg-sky-100 border-2 p-4 mb-6 rounded-3xl"
           onChange={inputform}
         />
+
         <input
           type="text"
           placeholder="Receiver Username"
           name="username"
-          className="h-10 w-130 bg-sky-100 border-2 flex flex-col gap-5 p-6  my-8 rounded-3xl"
+          className="h-12 w-full lg:w-130 bg-sky-100 border-2 p-4 mb-6 rounded-3xl"
           onChange={inputform}
         />
+
         <input
           type="number"
           placeholder="Enter Amount"
           name="amount"
-          className="h-10 w-130 bg-sky-100 border-2 flex flex-col gap-5 p-6  my-8 rounded-3xl"
+          className="h-12 w-full lg:w-130 bg-sky-100 border-2 p-4 mb-8 rounded-3xl"
           onChange={inputform}
         />
 
-        <button className="border-2 border-black rounded-3xl h-13 w-130 bg-sky-100 text-sky-800 text-2xl  font-bold">
+        <button className="h-12 w-full lg:w-130 border-2 border-black rounded-3xl bg-sky-100 text-sky-800 text-lg lg:text-2xl font-bold hover:bg-sky-800 hover:text-white transition">
           Send Money
         </button>
       </form>

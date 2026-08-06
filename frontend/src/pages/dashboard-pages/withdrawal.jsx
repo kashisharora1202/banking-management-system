@@ -10,10 +10,14 @@ const withdrawal = () => {
     const data = user.user;
 
     try {
-      const res = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/bank/withdrawal`, {
-        userid: data._id,
-        amount: amount,
-      });
+      const res = await axios.post(
+        `${import.meta.env.VITE_BACKEND_URL}/bank/withdrawal`,
+        {
+          userid: data._id,
+          amount: amount,
+        }
+      );
+
       alert("payment withdrawal successfully");
 
       window.location.reload();
@@ -24,22 +28,28 @@ const withdrawal = () => {
   };
 
   return (
-    <div className="w-full  flex justify-center flex-col items-center">
-      <h1 className="font-bold text-5xl ">Withdrawal Money</h1>
+    <div className="w-full flex justify-center flex-col items-center pb-8 lg:pb-0">
+
+      <h1 className="font-bold text-3xl lg:text-5xl text-center">
+        Withdrawal Money
+      </h1>
+
       <input
         type="number"
         placeholder="Enter Amount"
-        className="h-10 w-90 bg-sky-100 border-2 flex flex-col gap-5 p-6  my-8 rounded-3xl"
+        className="h-10 w-full max-w-sm lg:w-90 bg-sky-100 border-2 p-6 my-8 rounded-3xl"
         onChange={(e) => {
           setamount(e.target.value);
         }}
       />
+
       <button
-        className="border-2 border-black rounded-3xl h-13 w-90 bg-sky-100 text-sky-800 text-2xl  font-bold"
+        className="border-2 border-black rounded-3xl h-13 w-full max-w-sm lg:w-90 bg-sky-100 text-sky-800 text-lg lg:text-2xl font-bold hover:bg-sky-800 hover:text-white"
         onClick={withdrawalmoney}
       >
         Withdrawal Money
       </button>
+
     </div>
   );
 };

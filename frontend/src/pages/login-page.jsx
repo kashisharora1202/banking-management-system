@@ -14,17 +14,20 @@ const loginpage = () => {
   const login = async (e) => {
     e.preventDefault();
     try {
-      const req = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/banking/login`, {
-        identifire: identifire,
-        password: password,
-      });
+      const req = await axios.post(
+        `${import.meta.env.VITE_BACKEND_URL}/banking/login`,
+        {
+          identifire: identifire,
+          password: password,
+        }
+      );
 
       console.log(req.data);
 
-      // backend se data ko local storage me save krega
       if (req.data.success) {
         localStorage.setItem("data", JSON.stringify(req.data));
       }
+
       navigate("/dashboard");
     } catch (error) {
       alert("invalid username and password");
@@ -33,41 +36,54 @@ const loginpage = () => {
   };
 
   return (
-    <div className='h-screen w-full bg-[url("./assest/login-page.jpg")] bg-cover flex justify-end  items-center text-white'>
-      <div className="h-100 w-150 bg-transparent border-4 border-sky-800  rounded-2xl mr-10 flex flex-col items-center justify-center">
-        <h1 className="text-4xl mb-5 text-sky-800 font-bold">login</h1>
-        <div>
+    <div
+      className='min-h-screen w-full bg-[url("./assest/login-page.jpg")] bg-cover bg-center flex items-center justify-center lg:justify-end px-4'
+    >
+      <div className="w-full max-w-md lg:max-w-lg border-4 border-white  rounded-2xl bg-transparent p-6 sm:p-8 lg:mr-10 flex flex-col items-center justify-center">
+        <h1 className="text-3xl lg:text-4xl mb-6 text-white font-bold">
+          Login
+        </h1>
+
+        <div className="w-full max-w-sm">
           <form
             onSubmit={(e) => {
               login(e);
             }}
-            className="flex flex-col items-center justify-center gap-5"
+            className="flex flex-col gap-5"
           >
             <input
               type="text"
-              placeholder="Username/Email/Phone no."
+              placeholder="Username / Email / Phone no."
               value={identifire}
-              className="bg-transparent border-2 border-sky-800 h-10 w-80 rounded-3xl text-center placeholder-sky-800"
+              className="w-full h-11 bg-transparent border-2 text-white border-white rounded-full text-center placeholder-white   outline-none"
               onChange={(e) => {
                 setidentifire(e.target.value);
               }}
             />
+
             <input
               type="password"
               placeholder="Password"
               value={password}
-              className="bg-transparent border-2 border-sky-800 h-10 w-80 rounded-3xl text-center placeholder-sky-800"
+              className="w-full h-11 bg-transparent text-white border-2 border-white rounded-full text-center placeholder-white outline-none "
               onChange={(e) => {
                 setpassword(e.target.value);
               }}
             />
 
-            <button className="bg-transparent border-2 border-sky-800 h-10 w-80 rounded-3xl text-center text-sky-800">
-              login
+            <button className="w-full h-11 bg-transparent border-2 border-white rounded-full text-white  font-semibold hover:bg-sky-800 hover:text-white transition duration-300">
+              Login
             </button>
           </form>
-          <p className="text-right my-3 font-bold text-sky-800">
-            Not registered ?<Link to={"/createaccount"}>Create an Account</Link>
+
+          <p className="text-center lg:text-right mt-5 text-white font-semibold text-sm lg:mr-15">
+            Not registered?{" "}
+            <Link
+              to={"/createaccount"}
+              className="underline hover:text-sky-600"
+            >
+              Create an Account
+            </Link>
           </p>
         </div>
       </div>

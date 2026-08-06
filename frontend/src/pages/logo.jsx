@@ -1,9 +1,18 @@
-import React from 'react'
+import React from "react";
 
 const logo = () => {
   return (
-    <div className=' h-38 w-50 bg-[url("./assest/logo.png")] bg-cover absolute top-[-27px] ml-[-80px]'></div>
-  )
-}
+    <div
+      className="
+      w-28 h-20
+      lg:w-52 lg:h-40
+      bg-[url('./assest/logo.png')]
+      bg-contain
+      bg-no-repeat
+      bg-center
+      "
+    ></div>
+  );
+};
 
-export default logo
+export default logo;

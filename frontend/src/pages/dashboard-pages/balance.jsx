@@ -5,6 +5,7 @@ import { useState } from "react";
 
 const balance = () => {
   const [balance, setbalance] = useState();
+
   useEffect(() => {
     const userbalance = JSON.parse(localStorage.getItem("data"));
 
@@ -13,7 +14,9 @@ const balance = () => {
     }
 
     axios
-      .get(`${import.meta.env.VITE_BACKEND_URL}/bank/balance/${userbalance.user._id}`)
+      .get(
+        `${import.meta.env.VITE_BACKEND_URL}/bank/balance/${userbalance.user._id}`
+      )
       .then((res) => {
         setbalance(res.data.balance);
       })
@@ -23,11 +26,20 @@ const balance = () => {
   }, []);
 
   return (
-    <div className=" w-full flex justify-center items-center flex-col gap-5">
-      <p className="font-bold text-6xl">balance</p>
-      <div className="border-2 h-40 flex items-center rounded-3xl  p-5">
-        <h1 className="font-bold text-6xl w-55">{balance}.00 </h1>
+    <div className="w-full flex justify-center items-center flex-col gap-5 pb-8 lg:pb-0">
+
+      <p className="font-bold text-3xl lg:text-6xl text-center">
+        Balance
+      </p>
+
+      <div className="border-2 h-28 lg:h-40 w-full max-w-sm lg:w-auto flex justify-center items-center rounded-3xl p-5">
+
+        <h1 className="font-bold text-3xl lg:text-6xl text-center lg:w-55 break-all">
+          ₹ {balance}
+        </h1>
+
       </div>
+
     </div>
   );
 };
