@@ -8,12 +8,14 @@ import createaccount from "./createaccount";
 const loginpage = () => {
   const [identifire, setidentifire] = useState("");
   const [password, setpassword] = useState("");
+  const [loading, setloading] = useState(false);
 
   const navigate = useNavigate();
 
   const login = async (e) => {
     e.preventDefault();
     try {
+      setloading(true)
       const req = await axios.post(
         `${import.meta.env.VITE_BACKEND_URL}/banking/login`,
         {
@@ -29,9 +31,13 @@ const loginpage = () => {
       }
 
       navigate("/dashboard");
-    } catch (error) {
+    }
+     catch (error) {
       alert("invalid username and password");
       console.log(error);
+    }
+    finally{
+      setloading(false)
     }
   };
 
@@ -71,8 +77,11 @@ const loginpage = () => {
               }}
             />
 
-            <button className="w-full h-11 bg-transparent border-2 border-white rounded-full text-white  font-semibold hover:bg-sky-800 hover:text-white transition duration-300">
-              Login
+            <button type="submit"
+                    disabled={loading}
+                    className="w-full h-11 bg-transparent border-2 border-white rounded-full text-white font-semibold hover:bg-sky-800 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+>
+                     {loading ? "Logging in..." : "Login"}
             </button>
           </form>
 
