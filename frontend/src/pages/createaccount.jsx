@@ -39,7 +39,7 @@ const createaccount = () => {
   };
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-b from-sky-800 to-sky-300 flex justify-center items-center px-4 py-8">
+    <div className="min-h-screen w-full bg-linear-to-b   from-sky-800 to-sky-300 flex justify-center items-center px-4 py-8">
       <form
         onSubmit={(e) => submit(e)}
         className="w-full max-w-4xl bg-white border-2 rounded-3xl flex flex-col gap-5 p-5 sm:p-8 lg:p-10"

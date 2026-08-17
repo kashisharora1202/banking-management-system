@@ -5,7 +5,7 @@ import { Outlet } from "react-router-dom";
 
 const dashboard = () => {
   return (
-    <div className="min-h-screen w-full bg-gradient-to-t from-sky-800 to-sky-200">
+    <div className="min-h-screen w-full bg-linear-to-b from-sky-800 to-sky-200">
       <Navbar />
 
       {/* Desktop */}
